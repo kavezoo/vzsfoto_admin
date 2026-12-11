@@ -21,8 +21,8 @@ class CategoriesController extends AppController
     {
         // Lapozás — globális: JeffAdmin.paginate.limit / maxLimit (config/paginate.php).
         // Helyi felülírás:
-        // $this->paginate['limit'] = 10;
-        // $this->paginate['maxLimit'] = 100;
+        $this->paginate['limit'] = 100;
+        $this->paginate['maxLimit'] = 1000;
 
         $query = $this->Categories->find();
 

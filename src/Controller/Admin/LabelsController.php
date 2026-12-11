@@ -33,7 +33,6 @@ class LabelsController extends AppController
         if ($search !== '') {
             $words = preg_split('/\s+/u', $search, -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
-
             foreach ($words as $word) {
                 $like = '%' . addcslashes($word, '%_\\') . '%';
                 $query->where([
@@ -86,7 +85,7 @@ class LabelsController extends AppController
                 $this->Flash->success(__('The label has been saved.'));
                 $this->rememberLastRecord($label->id);
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'add']);
             }
             $this->Flash->error(__('The label could not be saved. Please, try again.'));
         }
